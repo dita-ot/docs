@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://www.dita-ot.org/rng/plugin.rnc" type="application/relax-ng-compact-syntax"?>
+<plugin id="com.example.html5-testing">
+  <require plugin="org.dita.html5"/>
+  <transtype name="html5-testing" extends="html5" desc="HTML5 with sample CSS"/>
+  <feature extension="ant.import" file="build_html5-testing.xml"/>
+</plugin>

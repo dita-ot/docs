@@ -31,8 +31,8 @@
       </ul>
     </prereq>
     <context>
-      <p>This scenario builds a small plug-in (<codeph>com.example.sample-html5</codeph>) that adds the
-          <option>sample-html5</option> transformation type, an HTML5 transformation with a custom stylesheet. It then
+      <p>This scenario builds a small plug-in (<codeph>com.example.html5-testing</codeph>) that adds the
+          <option>html5-testing</option> transformation type, an HTML5 transformation with a custom stylesheet. It then
         adds a Gradle build that tests the plug-in.</p>
       <p>Two kinds of plug-in are involved, and their names are similar:</p>
       <ul>
@@ -46,13 +46,14 @@
     </context>
     <steps>
       <step>
-        <cmd>Create a project directory named <filepath>dita-ot-gradle-plugin</filepath>, and add a plug-in
-          configuration file (<filepath>plugin.xml</filepath>) that declares the new transformation type.</cmd>
+        <cmd>Create a project directory named after the plug-in ID, <filepath>com.example.html5-testing</filepath>,
+          and add a plug-in configuration file (<filepath>plugin.xml</filepath>) that declares the new transformation
+          type.</cmd>
         <stepxmp>
           <fig>
             <title>Sample <filepath>plugin.xml</filepath> file</title>
             <codeblock outputclass="language-xml normalize-space show-line-numbers show-whitespace"><coderef
-                href="../samples/dita-ot-gradle-plugin/plugin.xml"
+                href="../samples/plugins/com.example.html5-testing/plugin.xml"
               /></codeblock>
           </fig>
           <p>The plug-in extends the default HTML5 transformation, so the <xmlelement>require</xmlelement> element
@@ -60,13 +61,13 @@
         </stepxmp>
       </step>
       <step>
-        <cmd>Add the Ant script (<filepath>build_sample-html5.xml</filepath>) that defines the transformation type, and
-          a <filepath>css/sample.css</filepath> stylesheet.</cmd>
+        <cmd>Add the Ant script (<filepath>build_html5-testing.xml</filepath>) that defines the transformation type,
+          and a <filepath>css/sample.css</filepath> stylesheet.</cmd>
         <stepxmp>
           <fig>
-            <title>Sample build file: <filepath>build_sample-html5.xml</filepath></title>
+            <title>Sample build file: <filepath>build_html5-testing.xml</filepath></title>
             <codeblock outputclass="language-xml normalize-space show-line-numbers show-whitespace"><coderef
-                href="../samples/dita-ot-gradle-plugin/build_sample-html5.xml"
+                href="../samples/plugins/com.example.html5-testing/build_html5-testing.xml"
               /></codeblock>
           </fig>
           <p>The script sets the same four CSS parameters as the plug-in in
@@ -79,7 +80,7 @@
           <fig>
             <title>Sample test map: <filepath>test-content/sample.ditamap</filepath></title>
             <codeblock outputclass="language-xml normalize-space show-line-numbers show-whitespace"><coderef
-                href="../samples/dita-ot-gradle-plugin/test-content/sample.ditamap"
+                href="../samples/plugins/com.example.html5-testing/test-content/sample.ditamap"
               /></codeblock>
           </fig>
           <p>The topics in <filepath>test-content/topics</filepath> contain a cross-reference, so that the link check
@@ -87,29 +88,29 @@
         </stepxmp>
       </step>
       <step>
-        <cmd>Add the Gradle wrapper and a <filepath>settings.gradle.kts</filepath> file that names the project.</cmd>
+        <cmd>Add the Gradle wrapper and a <filepath>settings.gradle</filepath> file that names the project.</cmd>
         <info>
           <p>Copy <filepath>gradlew</filepath>, <filepath>gradlew.bat</filepath> and the
-              <filepath>gradle/wrapper</filepath> directory from the sample, or, if Gradle is installed, generate them
-            with <cmdname>gradle wrapper</cmdname>.</p>
+              <filepath>gradle/wrapper</filepath> directory from the <filepath>docsrc</filepath> directory of your
+            DITA-OT installation, or, if Gradle is installed, generate them with <cmdname>gradle wrapper</cmdname>.</p>
         </info>
         <stepxmp>
           <fig>
-            <title>Sample <filepath>settings.gradle.kts</filepath> file</title>
-            <codeblock outputclass="language-kotlin normalize-space show-whitespace"><coderef
-                href="../samples/dita-ot-gradle-plugin/settings.gradle.kts"
+            <title>Sample <filepath>settings.gradle</filepath> file</title>
+            <codeblock outputclass="language-groovy normalize-space show-whitespace"><coderef
+                href="../samples/plugins/com.example.html5-testing/settings.gradle"
               /></codeblock>
           </fig>
         </stepxmp>
       </step>
       <step>
-        <cmd>Add a build script (<filepath>build.gradle.kts</filepath>) that applies the Gradle plugin and registers
-          the tasks that test the plug-in.</cmd>
+        <cmd>Add a build script (<filepath>build.gradle</filepath>) that applies the Gradle plugin and registers the
+          tasks that test the plug-in.</cmd>
         <stepxmp>
           <fig>
-            <title>Sample build script: <filepath>build.gradle.kts</filepath></title>
-            <codeblock outputclass="language-kotlin normalize-space show-line-numbers show-whitespace"><coderef
-                href="../samples/dita-ot-gradle-plugin/build.gradle.kts"
+            <title>Sample build script: <filepath>build.gradle</filepath></title>
+            <codeblock outputclass="language-groovy normalize-space show-line-numbers show-whitespace"><coderef
+                href="../samples/plugins/com.example.html5-testing/build.gradle"
               /></codeblock>
           </fig>
           <p>The build script registers these tasks:</p>
@@ -129,7 +130,7 @@
               <stentry><codeph>packagePlugin</codeph></stentry>
               <stentry><codeph>Zip</codeph> (Gradle)</stentry>
               <stentry>Packages the plug-in files, and only those files, as
-                  <filepath>build/plugin/com.example.sample-html5.zip</filepath>.</stentry>
+                  <filepath>build/plugin/com.example.html5-testing.zip</filepath>.</stentry>
             </strow>
             <strow>
               <stentry><codeph>installPlugin</codeph></stentry>
@@ -151,9 +152,9 @@
                 source files and does not need DITA-OT.</stentry>
             </strow>
             <strow>
-              <stentry><codeph>buildSampleHtml5</codeph></stentry>
+              <stentry><codeph>transform</codeph></stentry>
               <stentry><codeph>DitaOtTask</codeph></stentry>
-              <stentry>Transforms the test content with the <option>sample-html5</option> transformation type that the
+              <stentry>Transforms the test content with the <option>html5-testing</option> transformation type that the
                 plug-in installs. The plug-in ZIP file is declared as an input of the task, so that the transformation
                 runs again after the plug-in changes.</stentry>
             </strow>
@@ -195,19 +196,21 @@
       </step>
     </steps>
     <result>
-      <note type="tip">The files for this sample project are included in the DITA-OT installation directory under
-          <filepath>docsrc/samples/dita-ot-gradle-plugin/</filepath> and on
+      <note type="tip">The files for this sample plug-in are included in the DITA-OT installation directory under
+          <filepath>docsrc/samples/plugins/com.example.html5-testing/</filepath> and on
         <xref
-          href="https://github.com/dita-ot/docs/tree/develop/samples/dita-ot-gradle-plugin"
+          href="https://github.com/dita-ot/docs/tree/develop/samples/plugins/com.example.html5-testing"
           format="html"
           scope="external"
-        >GitHub</xref>.</note>
-      <p>The generated HTML5 output is in <filepath>build/output/sample-html5-<varname>version</varname></filepath>,
+        >GitHub</xref>. The sample has no Gradle wrapper of its own. To run it in place, use the wrapper in the
+          <filepath>docsrc</filepath> directory:
+        <codeph>./gradlew -p samples/plugins/com.example.html5-testing dev</codeph>.</note>
+      <p>The generated HTML5 output is in <filepath>build/output/html5-testing-<varname>version</varname></filepath>,
         with the sample stylesheet in its <filepath>css</filepath> subdirectory. The project has the following
         layout:</p>
-      <codeblock>dita-ot-gradle-plugin
-├── build.gradle.kts
-├── build_sample-html5.xml
+      <codeblock>com.example.html5-testing
+├── build.gradle
+├── build_html5-testing.xml
 ├── ci
 │   └── dita-ot-matrix.yml
 ├── css
@@ -220,7 +223,7 @@
 ├── gradlew
 ├── gradlew.bat
 ├── plugin.xml
-├── settings.gradle.kts
+├── settings.gradle
 └── test-content
     ├── sample.ditamap
     └── topics

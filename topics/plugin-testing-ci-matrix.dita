@@ -34,24 +34,24 @@
     </context>
     <steps>
       <step>
-        <cmd>In <filepath>build.gradle.kts</filepath>, read the DITA-OT version from a Gradle property, with a default
-          for local builds.</cmd>
+        <cmd>In <filepath>build.gradle</filepath>, read the DITA-OT version from a Gradle property, with a default for
+          local builds.</cmd>
         <stepxmp>
           <codeblock
-            outputclass="language-kotlin"
-          >val ditaOtVersion: String = providers.gradleProperty("ditaOtVersion").getOrElse("4.4.2")
-val ditaOtHome = layout.buildDirectory.dir("dita-ot/dita-ot-$ditaOtVersion")</codeblock>
+            outputclass="language-groovy"
+          >def ditaOtVersion = providers.gradleProperty('ditaOtVersion').getOrElse('4.4.2')
+def ditaOtHome = layout.buildDirectory.dir("dita-ot/dita-ot-${ditaOtVersion}")</codeblock>
           <p>The sample build uses <codeph>ditaOtVersion</codeph> in three places: the version that
               <codeph>downloadDitaOt</codeph> downloads, the installation that <codeph>installPlugin</codeph> and
-              <codeph>validateDita</codeph> use, and the output directory of <codeph>buildSampleHtml5</codeph>.</p>
+              <codeph>validateDita</codeph> use, and the output directory of <codeph>transform</codeph>.</p>
         </stepxmp>
       </step>
       <step>
         <cmd>Include the DITA-OT version in the output directory of each transformation task.</cmd>
         <stepxmp>
           <codeblock
-            outputclass="language-kotlin"
-          >output(layout.buildDirectory.dir("output/sample-html5-$ditaOtVersion").get().asFile.path)</codeblock>
+            outputclass="language-groovy"
+          >output layout.buildDirectory.dir("output/html5-testing-${ditaOtVersion}").get().asFile.path</codeblock>
         </stepxmp>
         <info>
           <p>If two versions write to the same output directory, Gradle can consider the second transformation up to
@@ -75,7 +75,7 @@ val ditaOtHome = layout.buildDirectory.dir("dita-ot/dita-ot-$ditaOtVersion")</co
           <fig>
             <title>Sample workflow: <filepath>dita-ot-matrix.yml</filepath></title>
             <codeblock outputclass="language-yaml normalize-space show-line-numbers show-whitespace"><coderef
-                href="../samples/dita-ot-gradle-plugin/ci/dita-ot-matrix.yml"
+                href="../samples/plugins/com.example.html5-testing/ci/dita-ot-matrix.yml"
               /></codeblock>
           </fig>
           <p>In this workflow:</p>

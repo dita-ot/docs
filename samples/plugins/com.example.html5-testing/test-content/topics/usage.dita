@@ -6,7 +6,7 @@
   <taskbody>
     <steps>
       <step>
-        <cmd>Run <userinput>./gradlew buildSampleHtml5</userinput>.</cmd>
+        <cmd>Run <userinput>./gradlew transform</userinput>.</cmd>
       </step>
       <step>
         <cmd>Open the generated <filepath>index.html</filepath>.</cmd>

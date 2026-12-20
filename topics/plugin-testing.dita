@@ -26,9 +26,9 @@
       <title>Organizing a plug-in project</title>
       <p>Keep the plug-in, its test content and its build files in one source repository, but package and install only
         the plug-in files. A project for a plug-in that adds an HTML5-based transformation type can look like this:</p>
-      <codeblock>dita-ot-gradle-plugin
+      <codeblock>com.example.html5-testing
 ├── plugin.xml                Plug-in configuration file
-├── build_sample-html5.xml    Ant script for the transformation type
+├── build_html5-testing.xml   Ant script for the transformation type
 ├── css
 │   └── sample.css            Resources used by the plug-in
 ├── test-content              Test maps and topics
@@ -36,8 +36,8 @@
 │   └── topics
 │       ├── intro.dita
 │       └── usage.dita
-├── build.gradle.kts          Build script that installs and tests the plug-in
-├── settings.gradle.kts
+├── build.gradle              Build script that installs and tests the plug-in
+├── settings.gradle
 ├── gradle.properties
 ├── gradlew
 ├── gradlew.bat
@@ -111,10 +111,10 @@
       <p>To test a plug-in by hand, install it and run its transformation with the <cmdname>dita</cmdname>
         command:</p>
       <codeblock outputclass="syntax-bash"><filepath conkeyref="conref-task/dita-cmd"/> <cmdname
-        >install</cmdname> <varname>com.example.sample-html5.zip</varname>
+        >install</cmdname> <varname>com.example.html5-testing.zip</varname>
 <filepath conkeyref="conref-task/dita-cmd"/> <parmname>--input</parmname>=<filepath
-        >test-content/sample.ditamap</filepath> <parmname>--format</parmname>=<option>sample-html5</option> <parmname
-        >--output</parmname>=<filepath>out/sample-html5</filepath></codeblock>
+        >test-content/sample.ditamap</filepath> <parmname>--format</parmname>=<option>html5-testing</option> <parmname
+        >--output</parmname>=<filepath>out/html5-testing</filepath></codeblock>
       <p>Use <parmname>--filter</parmname> to apply a DITAVAL file, and <parmname>--verbose</parmname> or
           <parmname>--debug</parmname> to get more detail when a test fails.</p>
     </section>

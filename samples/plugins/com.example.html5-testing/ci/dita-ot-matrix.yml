@@ -1,6 +1,6 @@
 # CI matrix for the sample DITA-OT plugin.
-# To use it, copy this file to .github/workflows/ in the plugin repository, next to build.gradle.kts.
-# Each matrix entry downloads one DITA-OT version, installs the plugin into it,
+# To use it, copy this file to .github/workflows/ in a plugin repository that has build.gradle and the Gradle wrapper
+# at its root. Each matrix entry downloads one DITA-OT version, installs the plugin into it,
 # runs the transformation, and checks links.
 
 name: DITA-OT plugin matrix
@@ -37,8 +37,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sample-html5-dita-ot-${{ matrix.dita-ot-version }}
+          name: html5-testing-dita-ot-${{ matrix.dita-ot-version }}
           path: |
-            build/output/sample-html5-${{ matrix.dita-ot-version }}/
+            build/output/html5-testing-${{ matrix.dita-ot-version }}/
             build/plugin/*.zip
           if-no-files-found: warn

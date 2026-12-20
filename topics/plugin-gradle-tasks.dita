@@ -24,16 +24,16 @@
   <refbody>
     <section id="using">
       <title>Using the task types</title>
-      <p>Apply the Gradle plugin in <filepath>build.gradle.kts</filepath>, import the task types from the
+      <p>Apply the Gradle plugin in <filepath>build.gradle</filepath>, import the task types from the
           <codeph>com.github.jyjeanne</codeph> package, and register a task for each step of your build:</p>
-      <codeblock outputclass="language-kotlin">import com.github.jyjeanne.DitaOtDownloadTask
+      <codeblock outputclass="language-groovy">import com.github.jyjeanne.DitaOtDownloadTask
 
 plugins {
-    id("io.github.jyjeanne.dita-ot-gradle") version "2.8.8"
+    id 'io.github.jyjeanne.dita-ot-gradle' version '2.8.8'
 }
 
-val downloadDitaOt by tasks.registering(DitaOtDownloadTask::class) {
-    version.set("4.4.2")
+tasks.register('downloadDitaOt', DitaOtDownloadTask) {
+    version.set('4.4.2')
 }</codeblock>
       <p>Set properties with <codeph>set()</codeph>. Some task types also have shorter methods, such as
           <codeph>input()</codeph>, <codeph>ditaOt()</codeph>, <codeph>transtype()</codeph> and

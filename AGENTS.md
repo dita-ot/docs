@@ -67,4 +67,9 @@ Don't edit generated files. Hand-authored files live alongside them in `paramete
 - Every commit must have a [Developer Certificate of Origin](https://developercertificate.org/) (DCO) sign-off by a human who confirms that the contribution follows it. An AI or LLM agent cannot sign off a commit.
   - An agent may add the human's `Signed-off-by` trailer (`git commit -s`, using the configured Git user) only when that person has explicitly reviewed the changes in the current agent session and then instructed the agent to commit. The sign-off is the person's certification, not the agent's; an agent never signs off under its own name.
   - Without that review and instruction (for example, if the person only asked for the work to be done), commit without a sign-off or don't commit, and tell them that the sign-off is still needed.
-  - Keep the agent's `Co-Authored-By` trailer alongside the human's `Signed-off-by`.
+- Put the agent's `Co-Authored-By` trailer _before_ the human's `Signed-off-by` trailer, to reflect the order of work: the agent prepares the change, then the human gives the final approval. Include `Co-Authored-By` in the commit message, so that `git commit -s` adds the sign-off after it. Check the order again after amending or rewording a commit.
+
+  ```text
+  Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+  Signed-off-by: Jane Doe <jane.doe@example.com>
+  ```

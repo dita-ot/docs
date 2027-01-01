@@ -7,6 +7,10 @@ updates:
       time: '12:00'
       timezone: 'Europe/Berlin'
     open-pull-requests-limit: 10
+    groups:
+      stylelint:
+        patterns:
+          - 'stylelint*'
   - package-ecosystem: github-actions
     directory: '/'
     schedule:
